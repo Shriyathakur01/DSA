@@ -1,7 +1,7 @@
 class Solution {
     public int rob(int[] nums) {
         int n=nums.length;
-        int[]dp=new int[n+1];
+        int[]dp=new int[n];
         dp[0]=nums[0];
         for(int i=1;i<n;i++){
             int take=nums[i];
