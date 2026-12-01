@@ -1,11 +1,11 @@
 class Solution {
     public int nthUglyNumber(int n) {
-        int[]dp=new int[n+1];
+        int[]dp=new int[n];
         dp[0]=1;
         int i2=0;
         int i3=0;
         int i5=0;
-        for(int i=1;i<n+1;i++){
+        for(int i=1;i<n;i++){
             int a=dp[i2]*2;
             int b=dp[i3]*3;
             int c=dp[i5]*5;
