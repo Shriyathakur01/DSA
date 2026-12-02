@@ -5,14 +5,15 @@ class Solution {
         int[]dp=new int[n];
         int[]prev=new int[n];
         Arrays.fill(dp,1);
-        for(int i=0;i<n;i++){
-            prev[i]=i;
-        }
         int max=1;
         int last=0;
         for(int i=0;i<n;i++){
+            prev[i]=i;
+        }
+
+        for(int i=0;i<n;i++){
             for(int j=0;j<i;j++){
-                if(nums[i]%nums[j]==0 &&dp[j]+1>dp[i]){
+                if(nums[i]%nums[j]==0 && dp[i]<dp[j]+1){
                     dp[i]=dp[j]+1;
                     prev[i]=j;
                 }
@@ -22,12 +23,12 @@ class Solution {
                 last=i;
             }
         }
-        List<Integer>ans=new ArrayList<>();
+        ArrayList<Integer>list=new ArrayList<>();
         while(prev[last]!=last){
-            ans.add(nums[last]);
+            list.add(nums[last]);
             last=prev[last];
         }
-        ans.add(nums[last]);
-        return ans;
+        list.add(nums[last]);
+        return list;
     }
 }
