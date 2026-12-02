@@ -9,7 +9,7 @@ class Solution {
                 if(list.get(mid)<nums[i]) low=mid+1;
                 else high=mid;
             }
-            if(low==list.size()) list.add(nums[i]);
+            if(low==list.size())list.add(nums[i]);
             else list.set(low,nums[i]);
         }
         return list.size();
