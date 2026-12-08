@@ -1,21 +1,31 @@
 class Solution {
+    static int[][]dp;
     public int findTargetSumWays(int[] nums, int target) {
+        int n=nums.length;
         int total=0;
         for(int x:nums){
             total+=x;
         }
-        if(Math.abs(target)>total||(total+target)%2!=0) return 0;
-        int newTarget=(total+target)/2;
-        int[][]t=new int[nums.length+1][newTarget+1];
-        t[0][0]=1;
-        for(int i=1;i<nums.length+1;i++){
-            for(int j=0;j<newTarget+1;j++){
-                t[i][j]=t[i-1][j];
-                if(nums[i-1]<=j){
-                    t[i][j]+=t[i-1][j-nums[i-1]];
-                }
-            }
+        if(target>total || target<-total) return 0;
+        int offset=total;
+        dp=new int[n][2*total+1];
+        for(int[]d:dp){
+            Arrays.fill(d,-1);
         }
-        return t[nums.length][newTarget];
+        return helper(nums,target,0,0,offset);
+    }
+
+    private int helper(int[]arr,int target,int index,int sum,int offset){
+        if(index==arr.length){
+            if(sum==target) return 1;
+            return 0;
+        }
+        int dpindex=sum+offset;
+        if(dp[index][dpindex]!=-1) return dp[index][dpindex];
+
+        int add=helper(arr,target,index+1,sum+arr[index],offset);
+        int sub=helper(arr,target,index+1,sum-arr[index],offset);
+
+        return dp[index][dpindex]=sub+add;
     }
 }
