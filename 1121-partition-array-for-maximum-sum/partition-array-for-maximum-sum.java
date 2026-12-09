@@ -1,5 +1,5 @@
 class Solution {
-    static int[]dp;
+    int[]dp;
     public int maxSumAfterPartitioning(int[] arr, int k) {
         int n=arr.length;
         dp=new int[n];
@@ -8,17 +8,15 @@ class Solution {
     }
 
     private int helper(int[]arr,int i,int k){
-        int n=arr.length;
-        if(i==n) return 0;
+        if(i==arr.length) return 0;
         if(dp[i]!=-1) return dp[i];
         int maxel=0;
         int maxsum=0;
-        for(int j=i;j<Math.min(i+k,n);j++){
+        for(int j=i;j<Math.min(i+k,arr.length);j++){
             maxel=Math.max(maxel,arr[j]);
             int len=j-i+1;
-            int sum=len*maxel+helper(arr,j+1,k);
+            int sum=maxel*len+helper(arr,j+1,k);
             maxsum=Math.max(maxsum,sum);
-            
         }
         return dp[i]=maxsum;
     }
