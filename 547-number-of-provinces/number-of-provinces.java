@@ -6,20 +6,20 @@ class Solution {
         for(int i=0;i<n;i++){
             if(!vis[i]){
                 count++;
-                bfs(i,isConnected,vis,n);
+                helper(isConnected,i,vis);
             }
         }
         return count;
     }
 
-    private void bfs(int src,int[][]isConnected,boolean[]vis,int n){
+    private void helper(int[][]arr,int src,boolean[]vis){
         vis[src]=true;
         Queue<Integer>q=new LinkedList<>();
         q.add(src);
         while(!q.isEmpty()){
             int curr=q.poll();
-            for(int j=0;j<n;j++){
-                if(isConnected[curr][j]==1 && !vis[j]){
+            for(int j=0;j<vis.length;j++){
+                if(arr[curr][j]==1 && !vis[j]){
                     vis[j]=true;
                     q.add(j);
                 }
