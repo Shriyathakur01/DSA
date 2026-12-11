@@ -8,14 +8,14 @@ class Solution {
             for(int j=0;j<m;j++){
                 if(grid[i][j]=='1' && !vis[i][j]){
                     count++;
-                    bfs(grid,i,j,vis);
+                    helper(grid,i,j,vis);
                 }
             }
         }
         return count;
     }
 
-    private void bfs(char[][]grid,int i,int j,boolean[][]vis){
+    private void helper(char[][]grid,int i,int j,boolean[][]vis){
         int n=grid.length;
         int m=grid[0].length;
         vis[i][j]=true;
@@ -25,14 +25,14 @@ class Solution {
         while(!q.isEmpty()){
             int[]curr=q.poll();
             for(int[]d:dir){
-            int r=curr[0]+d[0];
-            int c=curr[1]+d[1];
-            if(r>=0 && r<n && c>=0 && c<m && grid[r][c]=='1' && !vis[r][c]){
-                q.add(new int[]{r,c});
-                vis[r][c]=true;
+                int r=curr[0]+d[0];
+                int c=curr[1]+d[1];
+                if(r>=0 && r<n && c>=0 && c<m && grid[r][c]=='1'&& !vis[r][c]){
+                    q.add(new int[]{r,c});
+                    vis[r][c]=true;
+                }
             }
-        }
-
+            
         }
     }
 }
