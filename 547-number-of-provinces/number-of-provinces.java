@@ -6,23 +6,18 @@ class Solution {
         for(int i=0;i<n;i++){
             if(!vis[i]){
                 count++;
-                helper(isConnected,i,vis);
+                dfs(i,isConnected,vis);
             }
         }
         return count;
     }
 
-    private void helper(int[][]arr,int src,boolean[]vis){
-        vis[src]=true;
-        Queue<Integer>q=new LinkedList<>();
-        q.add(src);
-        while(!q.isEmpty()){
-            int curr=q.poll();
-            for(int j=0;j<vis.length;j++){
-                if(arr[curr][j]==1 && !vis[j]){
-                    vis[j]=true;
-                    q.add(j);
-                }
+    private void dfs(int i,int[][] isConnected,boolean[]vis){
+        vis[i]=true;
+        int n=isConnected.length;
+        for(int j=0;j<n;j++){
+            if(isConnected[i][j]==1 && !vis[j]){
+                dfs(j,isConnected,vis);
             }
         }
     }
