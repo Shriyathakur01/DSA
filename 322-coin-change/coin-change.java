@@ -1,23 +1,22 @@
 class Solution {
-    public int coinChange(int[] coins, int sum) {
-        int n=coins.length;
-        int[][]t=new int[n+1][sum+1];
-        for(int i=0;i<n+1;i++){
-            t[i][0]=0;
-        }
-        for(int j=1;j<sum+1;j++){
-            t[0][j]=Integer.MAX_VALUE-1;
-        }
+    static int[]dp;
+    public int coinChange(int[] coins, int amount) {
+        dp=new int[amount+1];
+        Arrays.fill(dp,-1);
+        int ans=helper(coins,amount);
+        if(ans==Integer.MAX_VALUE-1) return -1;
+        else return ans;
+    }
 
-        for(int i=1;i<n+1;i++){
-            for(int j=1;j<sum+1;j++){
-                if(coins[i-1]<=j){
-                    t[i][j]=Math.min(1+t[i][j-coins[i-1]],t[i-1][j]);
-                }
-                else t[i][j]=t[i-1][j];
-            }
+    private int helper(int[]coins,int amount){
+        if(amount==0) return 0;
+        if(amount<0) return Integer.MAX_VALUE-1;
+        if(dp[amount]!=-1) return dp[amount];
+        int min=Integer.MAX_VALUE-1;
+        for(int i=0;i<coins.length;i++){
+            int take=1+helper(coins,amount-coins[i]);
+            min=Math.min(min,take);
         }
-        if(t[n][sum]==Integer.MAX_VALUE-1) return -1;
-        return t[n][sum];
+        return dp[amount]=min;
     }
 }
