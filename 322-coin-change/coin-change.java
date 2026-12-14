@@ -2,23 +2,18 @@ class Solution {
     static int[]dp;
     public int coinChange(int[] coins, int amount) {
         dp=new int[amount+1];
-        Arrays.fill(dp,-1);
-        int ans=helper(coins,amount);
-        if(ans==Integer.MAX_VALUE-1) return -1;
-        else return ans;
-    }
-
-    private int helper(int[]coins,int amount){
-        if(amount==0) return 0;
-        if(amount<0) return Integer.MAX_VALUE-1;
-        if(dp[amount]!=-1) return dp[amount];
-        int ans=Integer.MAX_VALUE-1;
-        for(int i=0;i<coins.length;i++){
-            if(coins[i]<=amount){
-            int take=1+helper(coins,amount-coins[i]);
-            ans=Math.min(take,ans);}
+        Arrays.fill(dp,Integer.MAX_VALUE-1);
+        dp[0]=0;
+        
+        for(int i=1;i<=amount;i++){
+            for(int j=0;j<coins.length;j++){
+                if(coins[j]<=i){
+                    int take=1+dp[i-coins[j]];
+                    dp[i]=Math.min(take,dp[i]);
+                }
+            }
         }
-
-        return dp[amount]=ans;
+        if(dp[amount]==Integer.MAX_VALUE-1) return -1;
+        return dp[amount];
     }
 }
