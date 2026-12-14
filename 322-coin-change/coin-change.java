@@ -12,11 +12,13 @@ class Solution {
         if(amount==0) return 0;
         if(amount<0) return Integer.MAX_VALUE-1;
         if(dp[amount]!=-1) return dp[amount];
-        int min=Integer.MAX_VALUE-1;
+        int ans=Integer.MAX_VALUE-1;
         for(int i=0;i<coins.length;i++){
+            if(coins[i]<=amount){
             int take=1+helper(coins,amount-coins[i]);
-            min=Math.min(min,take);
+            ans=Math.min(take,ans);}
         }
-        return dp[amount]=min;
+
+        return dp[amount]=ans;
     }
 }
