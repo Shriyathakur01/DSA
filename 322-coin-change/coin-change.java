@@ -12,6 +12,6 @@ class Solution {
             }
         }
         if(dp[amount]==Integer.MAX_VALUE-1) return -1;
-        else return dp[amount];
+        return dp[amount];
     }
 }
