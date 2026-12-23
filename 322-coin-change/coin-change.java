@@ -7,11 +7,11 @@ class Solution {
             for(int j=0;j<coins.length;j++){
                 if(coins[j]<=i){
                     int take=1+dp[i-coins[j]];
-                    dp[i]=Math.min(dp[i],take);
+                    dp[i]=Math.min(take,dp[i]);
                 }
             }
         }
         if(dp[amount]==Integer.MAX_VALUE-1) return -1;
-        return dp[amount];
+        else return dp[amount];
     }
 }
