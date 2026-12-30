@@ -9,15 +9,13 @@ class Solution {
                 dfs(i,isConnected,vis);
             }
         }
-
         return count;
     }
 
     private void dfs(int i,int[][]arr,boolean[]vis){
         vis[i]=true;
-        int n=arr.length;
-        for(int j=0;j<n;j++){
-            if(arr[i][j]==1 && !vis[j]){
+        for(int j=0;j<arr.length;j++){
+            if(arr[i][j]==1&&!vis[j]){
                 dfs(j,arr,vis);
             }
         }
