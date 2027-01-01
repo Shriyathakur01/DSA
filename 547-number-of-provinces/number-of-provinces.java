@@ -6,17 +6,18 @@ class Solution {
         for(int i=0;i<n;i++){
             if(!vis[i]){
                 count++;
-                dfs(i,isConnected,vis);
+                dfs(i,vis,isConnected);
             }
         }
         return count;
     }
 
-    private void dfs(int i,int[][]arr,boolean[]vis){
-        vis[i]=true;
-        for(int j=0;j<arr.length;j++){
-            if(arr[i][j]==1&&!vis[j]){
-                dfs(j,arr,vis);
+    private void dfs(int node,boolean[]vis,int[][]arr){
+        vis[node]=true;
+        int n=arr[0].length;
+        for(int j=0;j<n;j++){
+            if(!vis[j] && arr[node][j]==1){
+                dfs(j,vis,arr);
             }
         }
     }
